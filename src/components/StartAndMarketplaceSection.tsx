@@ -60,25 +60,35 @@ export default function StartAndMarketplaceSection({
           transition={{ duration: 0.2 }}
           className="relative group bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-sky-800/60 shadow-xl overflow-hidden flex flex-col justify-between space-y-6"
         >
+          {/* Large Logo Watermark / Background Image */}
+          <div className="absolute -right-8 -bottom-8 w-56 h-56 sm:w-72 sm:h-72 opacity-15 pointer-events-none rounded-full overflow-hidden flex items-center justify-center transform rotate-12 group-hover:rotate-0 transition-all duration-700">
+            <img src="/logo.png" alt="IresoJ Digital Background Logo" className="w-full h-full object-contain filter drop-shadow-2xl" />
+          </div>
+
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-sky-500/20 transition-all duration-500" />
 
           <div className="space-y-4 relative z-10">
             <div className="flex items-center justify-between">
-              <div className="p-3 bg-sky-500/20 text-sky-300 rounded-2xl border border-sky-500/30">
-                <Rocket className="w-7 h-7" />
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl overflow-hidden border-2 border-sky-400/40 shadow-md bg-slate-950 shrink-0">
+                  <img src="/logo.png" alt="IresoJ Logo" className="w-full h-full object-cover" />
+                </div>
+                <div className="p-3 bg-sky-500/20 text-sky-300 rounded-2xl border border-sky-500/30">
+                  <Rocket className="w-6 h-6" />
+                </div>
               </div>
               <span className="px-3 py-1 bg-sky-500/20 border border-sky-400/30 text-sky-300 rounded-full text-xs font-mono font-bold tracking-wider uppercase">
-                Creator & Service Portal
+                Creator &amp; Service Portal
               </span>
             </div>
 
             <div className="space-y-2">
               <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
-                Start My Page & Book Services
+                Start My Page &amp; Book Services
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed font-medium">
-                Publish digital products, set up your creator profile, request custom software, or book computer maintenance & printing at Kore Town counter.
+                Publish digital products, set up your creator profile, request custom software, or book computer maintenance &amp; printing at Kore Town counter.
               </p>
             </div>
 
@@ -86,19 +96,19 @@ export default function StartAndMarketplaceSection({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs font-semibold text-slate-200">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Computer Repairs & Maintenance</span>
+                <span>Computer Repairs &amp; Maintenance</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Sell Digital Guides & E-books</span>
+                <span>Sell Digital Guides &amp; E-books</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Telebirr & CBE Birr Payments</span>
+                <span>Telebirr &amp; CBE Birr Payments</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Printing & Scanning Services</span>
+                <span>Printing &amp; Scanning Services</span>
               </div>
             </div>
           </div>
@@ -110,7 +120,7 @@ export default function StartAndMarketplaceSection({
               className="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 px-6 py-3.5 rounded-2xl font-black text-xs sm:text-sm shadow-lg shadow-sky-500/20 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
-              <span>{isAuthenticated ? 'Start / Manage My Page' : 'Start My Page (Sign In)'}</span>
+              <span>Start / Manage My</span>
             </button>
             <button
               onClick={onOpenBookingModal}

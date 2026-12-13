@@ -130,18 +130,22 @@ export default function Header({ activeTab, setActiveTab, authState, handleLogou
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
          <div className="flex justify-between items-center h-20">
           
-          {/* Logo Brand Section with IJ + Market Icon */}
+          {/* Logo Brand Section with Custom Uploaded IJD Logo */}
           <div 
             id="brand-logo" 
             className="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group shrink-0"
             onClick={() => navigateTo('home')}
           >
-            {/* Logo IJ with Market Icon Badge */}
-            <div className="relative w-10 h-10 sm:w-11 sm:h-11 bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 rounded-2xl flex items-center justify-center text-slate-950 font-black shadow-md border-2 border-amber-300 group-hover:scale-105 transition-all duration-300 shrink-0">
-              <span className="font-mono text-base sm:text-lg font-black tracking-tighter">IJ</span>
-              <div className="absolute -bottom-1 -right-1 bg-slate-950 border border-amber-400 text-amber-400 p-0.5 rounded-md shadow-xs">
-                <ShoppingBag className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[2.5]" />
-              </div>
+            {/* Custom Uploaded Logo Image */}
+            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl overflow-hidden shadow-md border-2 border-amber-300 group-hover:scale-105 transition-all duration-300 shrink-0 bg-slate-950">
+              <img 
+                src="/logo.png" 
+                alt="IresoJ Digital Logo" 
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.target as HTMLElement).style.display = 'none';
+                }}
+              />
             </div>
 
             <div>
