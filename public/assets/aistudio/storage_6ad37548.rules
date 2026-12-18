@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Digital product PDFs are private. Backend issues short-lived signed URLs
+    // only after checking the authenticated customer's paid order.
+    match /products/{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
