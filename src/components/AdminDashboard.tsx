@@ -21,7 +21,14 @@ import {
   RefreshCw,
   Download,
   Sun,
-  Moon
+  Moon,
+  FileText,
+  ExternalLink,
+  Copy,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Rocket
 } from 'lucide-react';
 import { 
   AreaChart, 
@@ -82,6 +89,42 @@ export default function AdminDashboard({
   const [localLastUpdated, setLocalLastUpdated] = useState<string>(
     lastUpdated || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
   );
+  const [showDeployGuide, setShowDeployGuide] = useState(false);
+  const [copiedDeployGuide, setCopiedDeployGuide] = useState(false);
+
+  const handleCopyDeployGuide = () => {
+    const text = `================================================================================
+             IRESO-J DIGITAL CSC - VERCEL DEPLOYMENT GUIDE (2026)
+                   Platform: Vercel (Fast, Global, Mobile-Friendly)
+================================================================================
+
+[STEP 1: PREPARATION & GITHUB EXPORT]
+1. In Google AI Studio Build, open the workspace action or settings and choose 
+   "Export to GitHub" (or "Push to GitHub").
+2. This creates a clean repository for your project automatically.
+
+[STEP 2: DEPLOYING ON VERCEL (RECOMMENDED)]
+1. Open https://vercel.com and sign in with your GitHub account.
+2. Click "Add New..." -> "Project".
+3. Select your IresoJ Digital repository and click "Import".
+4. Project Configuration:
+   - Framework Preset: Vite
+   - Root Directory: ./
+   - Build Command: npm run build
+   - Output Directory: dist
+   - Install Command: npm install
+
+[STEP 3: ENVIRONMENT VARIABLES]
+In Project Settings -> Environment Variables, add:
+- VITE_ADMIN_TOKEN = es-digital-csc-admin-secret-session-token
+
+[STEP 4: LAUNCH & VERIFY]
+1. Click "Deploy". Your website is live worldwide with free SSL in under 2 minutes!
+`;
+    navigator.clipboard.writeText(text);
+    setCopiedDeployGuide(true);
+    setTimeout(() => setCopiedDeployGuide(false), 3000);
+  };
 
   const stats = useMemo(() => {
     const todayBookings = bookings.filter(b => b.date === today);
@@ -494,6 +537,112 @@ export default function AdminDashboard({
             </div>
           </button>
         </div>
+      </div>
+
+      {/* Private Admin Vercel Deployment Guide Card */}
+      <div className="bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-950 text-white rounded-3xl p-5 sm:p-6 border border-indigo-800/80 shadow-xl space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-indigo-900/60">
+          <div className="flex items-center gap-3">
+            <div className="p-2.5 bg-sky-500/20 text-sky-400 rounded-2xl border border-sky-500/30">
+              <Rocket className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-base font-black font-display text-white">
+                  Vercel Cloud Deployment Guide
+                </h3>
+                <span className="text-[9px] font-mono font-bold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full uppercase">
+                  Admin Document
+                </span>
+              </div>
+              <p className="text-xs text-slate-400">
+                Official step-by-step instructions for exporting from AI Studio and deploying live on Vercel
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setShowDeployGuide(!showDeployGuide)}
+              className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+              {showDeployGuide ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              <span>{showDeployGuide ? 'Hide Guide' : 'View Guide'}</span>
+            </button>
+
+            <button
+              onClick={handleCopyDeployGuide}
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
+            >
+              {copiedDeployGuide ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedDeployGuide ? 'Copied!' : 'Copy'}</span>
+            </button>
+
+            <a
+              href="/deployment-guide.txt"
+              download="deployment-guide.txt"
+              className="px-3 py-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>Download .txt</span>
+            </a>
+
+            <a
+              href="https://vercel.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-xl text-xs font-bold transition-all flex items-center gap-1"
+            >
+              <span>Vercel.com</span>
+              <ExternalLink className="w-3 h-3 text-slate-400" />
+            </a>
+          </div>
+        </div>
+
+        {/* Expandable Deployment Steps */}
+        {showDeployGuide && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2 animate-in fade-in duration-300">
+            <div className="p-4 bg-slate-900/90 rounded-2xl border border-indigo-900/60 space-y-2">
+              <span className="text-[10px] font-mono font-bold text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded-full border border-sky-800/60">
+                STEP 1
+              </span>
+              <h4 className="font-black text-xs text-white">Export to GitHub</h4>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                In Google AI Studio, choose <strong>Export / Push to GitHub</strong> to create or update your project repository.
+              </p>
+            </div>
+
+            <div className="p-4 bg-slate-900/90 rounded-2xl border border-indigo-900/60 space-y-2">
+              <span className="text-[10px] font-mono font-bold text-amber-400 bg-amber-950/80 px-2 py-0.5 rounded-full border border-amber-800/60">
+                STEP 2
+              </span>
+              <h4 className="font-black text-xs text-white">Import in Vercel</h4>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Open <strong>vercel.com</strong>, sign in with GitHub, click <strong>"Add New Project"</strong>, and import your repository.
+              </p>
+            </div>
+
+            <div className="p-4 bg-slate-900/90 rounded-2xl border border-indigo-900/60 space-y-2">
+              <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-800/60">
+                STEP 3
+              </span>
+              <h4 className="font-black text-xs text-white">Build &amp; Variables</h4>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Preset: <strong>Vite</strong> | Build: <code className="text-sky-300 font-mono text-[10px]">npm run build</code> | Output: <code className="text-sky-300 font-mono text-[10px]">dist</code>. Add <code className="text-amber-300 font-mono text-[10px]">VITE_ADMIN_TOKEN</code>.
+              </p>
+            </div>
+
+            <div className="p-4 bg-slate-900/90 rounded-2xl border border-indigo-900/60 space-y-2">
+              <span className="text-[10px] font-mono font-bold text-purple-400 bg-purple-950/80 px-2 py-0.5 rounded-full border border-purple-800/60">
+                STEP 4
+              </span>
+              <h4 className="font-black text-xs text-white">1-Click Live Deploy</h4>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Click <strong>Deploy</strong>. In under 2 minutes, Vercel gives you a global HTTPS live URL (e.g. <code className="text-emerald-300 font-mono text-[10px]">iresoj-digital.vercel.app</code>).
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Real-time Failed Login & Brute-Force Defense Monitor Widget */}

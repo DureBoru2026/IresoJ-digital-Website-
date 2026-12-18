@@ -2658,10 +2658,12 @@ const mobileTabs = [
                       onChange={(e) => setLoginPassword(e.target.value)}
                       className="w-full text-xs px-3.5 py-2.5 border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-bold"
                     />
-                    <div className="mt-2.5 text-[10px] text-slate-600 dark:text-slate-300 bg-indigo-50 dark:bg-indigo-950/40 p-3 rounded-xl border border-indigo-100 dark:border-indigo-900 font-mono space-y-1">
-                      <p className="font-bold text-indigo-900 dark:text-indigo-300">👑 Admin Sign-In Credentials:</p>
-                      <p>• Username/Email: <strong className="text-indigo-700 dark:text-indigo-400">Jemal Fano</strong> or <strong className="text-indigo-700 dark:text-indigo-400">jemalfano030@gmail.com</strong></p>
-                      <p>• Password: <strong className="text-indigo-700 dark:text-indigo-400">Esb#2026</strong> (or <strong className="text-indigo-700 dark:text-indigo-400">admin123</strong> / <strong className="text-indigo-700 dark:text-indigo-400">admin</strong>)</p>
+                    <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="flex items-center gap-1.5 font-bold text-indigo-600 dark:text-indigo-400">
+                        <Lock className="w-3.5 h-3.5" />
+                        Admin Authorized Access Only
+                      </span>
+                      <span className="text-[10px] font-mono text-slate-400">Encrypted Session</span>
                     </div>
                   </div>
 

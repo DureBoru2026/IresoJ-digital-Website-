@@ -1,23 +1,60 @@
-Deployment Guide (Mobile Friendly)
+================================================================================
+             IRESO-J DIGITAL CSC - VERCEL DEPLOYMENT GUIDE (2026)
+                   Platform: Vercel (Fast, Global, Mobile-Friendly)
+================================================================================
 
-Preparation First:
-Export to GitHub: Open the Settings menu here in AI Studio and choose Export to GitHub. This creates a clean repository for your project automatically.
+[STEP 1: PREPARATION & GITHUB EXPORT]
+1. In Google AI Studio Build, open the workspace action or settings and choose 
+   "Export to GitHub" (or "Push to GitHub").
+2. This creates a pristine, complete GitHub repository with your latest application 
+   code, including Vite frontend, Express backend, and vercel.json.
 
-Option 1: Deploying on Railway (Recommended for Ease)
-Navigate to Railway.app and sign in with GitHub.
-Click New Project -> Deploy from GitHub repo.
-Select the repository you just exported from AI Studio.
-Railway will automatically detect the Node.js environment. By default, it will figure out the start commands, but to be completely safe, you can tap on your deployment, go to Settings, and ensure:
-Build Command: npm install && npm run build
-Start Command: npm run start
-Railway automatically handles the port assignment seamlessly.
+--------------------------------------------------------------------------------
+[STEP 2: DEPLOYING ON VERCEL (RECOMMENDED)]
+1. Open your browser and navigate to: https://vercel.com
+2. Sign in or Sign Up using your GitHub account (where you exported the repository).
+3. On the Vercel Dashboard, click "Add New..." -> "Project".
+4. You will see a list of your GitHub repositories. Find your IresoJ Digital repository 
+   and click "Import".
+5. Project Configuration:
+   - Framework Preset: Vite
+   - Root Directory: ./ (leave default)
+   - Build Command: npm run build (automatically preconfigured)
+   - Output Directory: dist (automatically configured via vercel.json)
+   - Install Command: npm install
 
-Option 2: Deploying on Render
-Navigate to Render.com and sign in.
-Tap New -> Web Service -> Build and deploy from a Git repository.
-Connect and select your GitHub repository.
-During the setup form, provide the following details:
-Environment: Node
-Build Command: npm install && npm run build
-Start Command: npm run start
-Tap Create Web Service. Render will automatically begin building your app and provide you with a live URL within minutes.
+--------------------------------------------------------------------------------
+[STEP 3: ENVIRONMENT VARIABLES (SETTINGS)]
+In the Vercel setup screen (or after import in Project Settings -> Environment Variables),
+add your production environment variables:
+
+1. VITE_ADMIN_TOKEN = es-digital-csc-admin-secret-session-token
+   (or your chosen custom security PIN / secret token)
+2. GEMINI_API_KEY = (Optional: your Google AI Studio API key)
+
+--------------------------------------------------------------------------------
+[STEP 4: LAUNCH & VERIFY]
+1. Tap the "Deploy" button.
+2. Vercel will automatically run the build, optimize assets, and deploy your 
+   full-stack application globally in under 2 minutes.
+3. Once completed, Vercel gives you an instant live URL (e.g. 
+   https://iresoj-digital-csc.vercel.app).
+4. Custom Domain (Optional):
+   Under Project Settings -> Domains, you can add your custom domain (e.g. 
+   iresojdigital.com) with 1-click automatic SSL and DNS routing.
+
+================================================================================
+           QAJEELFAMA VERCEL IRRATTI GADI-DHIIFUU (AFAAN OROMOO)
+================================================================================
+1. Jalqaba AI Studio irraa "Export to GitHub" cuqqaaluun piroojektii keessan 
+   GitHub irratti olkaawaa.
+2. Marsariitii Vercel.com banaatii account GitHub keessaniin 'Sign In' godhaa.
+3. Dashboard irraa "Add New..." -> "Project" cuqqaalaa. Piroojektii GitHub keessanii 
+   filachuun "Import" jedhaa.
+4. Qindaa'ina Build Settings ilaalaa: 
+   - Build Command: npm run build
+   - Output Directory: dist
+5. Environment Variables irratti: VITE_ADMIN_TOKEN galchaa.
+6. Xumurarratti button "Deploy" cuqqaalaa. Daqiiqaa 1-2 gidduutti applikeeshiniin 
+   keessan toora intarneetii addunyaa irratti live ta'ee isiniif hojjeta!
+================================================================================

@@ -16,7 +16,8 @@ import {
   Clock,
   Zap,
   Lock,
-  Globe
+  Globe,
+  Rocket
 } from 'lucide-react';
 
 interface UserManualModalProps {
@@ -55,7 +56,7 @@ export default function UserManualModal({
       <div class="flex items-center justify-center gap-4 text-xs font-mono text-slate-400">
         <span>Admin: jemalfano030@gmail.com</span>
         <span>•</span>
-        <span>PIN: 2194</span>
+        <span>Authorized Personnel Only</span>
       </div>
     ` : `
       <div class="flex items-center justify-center gap-4 text-xs font-mono text-slate-400">
@@ -80,8 +81,8 @@ export default function UserManualModal({
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               \${isOm 
-                ? 'Header ykn Footer irraa "Admin Portal" cuqqaaluun lakkoofsa iccitii (Security PIN: 2194) galchuun seenaa. Bulchiinsi email admin jemalfano030@gmail.com waliin qindaa\\\'eera.'
-                : 'Click "Admin Portal" in the navigation bar or footer. Authenticate using your Security PIN (2194). Admin session credentials align with jemalfano030@gmail.com.'}
+                ? 'Header ykn Footer irraa "Admin Portal" cuqqaaluun eeyyama admin galchuun seenaa. Bulchiinsi email admin jemalfano030@gmail.com waliin qindaa\\\'eera.'
+                : 'Click "Admin Portal" in the navigation bar or footer. Authenticate using your secure administrator credentials for jemalfano030@gmail.com.'}
             </p>
           </div>
 
@@ -115,6 +116,17 @@ export default function UserManualModal({
               \${isOm 
                 ? 'Kutaa "Transactions" seenuun kaffaltii telebirr fi CBE Birr miseensota irraa dhufe mirkaneessaa ("Approve"). Kaffaltiin yeroo mirkana\\\'u tajaajilli saamuufi asset download ta\\\'a.'
                 : 'Go to the "Transactions" tab. Review reference IDs submitted by customers via telebirr or CBE Birr and click "Approve" to unlock digital assets or finalize service bookings.'}
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-sky-50 border border-sky-100 space-y-2">
+            <h3 class="font-bold text-sky-950 flex items-center gap-2">
+              <span>🚀</span> \${isOm ? 'E. Qajeelfama Vercel Irratti Gadi-Dhiifuu (Vercel Deployment Guide)' : 'E. Vercel Cloud Deployment Guide'}
+            </h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              \${isOm 
+                ? '1) AI Studio irraa "Export to GitHub" cuqqaalaa. 2) Vercel.com seenaati repository keessan "Import" godhaa. 3) Build settings irratti npm run build fi dist filadhaa. 4) Button "Deploy" cuqqaaluun daqiiqaa 2 keessatti weebsaayitiin keessan toora intarneetii addunyaa irratti live ta\\\'a.'
+                : '1) Export project to GitHub from AI Studio. 2) On Vercel.com, click "Add New Project" and import your repository. 3) Confirm build settings (npm run build, dist directory). 4) Click "Deploy" to launch your live production website on Vercel globally.'}
             </p>
           </div>
         </div>
@@ -498,8 +510,8 @@ export default function UserManualModal({
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
                     {language === 'om'
-                      ? 'Header ykn Footer irraa "Admin Portal" cuqqaaluun lakkoofsa iccitii (Security PIN: 2194) galchuun seenaa. Bulchiinsi email admin jemalfano030@gmail.com waliin qindaa\'eera.'
-                      : 'Click "Admin Portal" in the navigation bar or footer. Authenticate using your Security PIN (2194). Admin session credentials align with jemalfano030@gmail.com.'}
+                      ? 'Header ykn Footer irraa "Admin Portal" cuqqaaluun eeyyama admin keessan galchuun seenaa. Bulchiinsi email admin jemalfano030@gmail.com waliin qindaa\'eera.'
+                      : 'Click "Admin Portal" in the navigation bar or footer. Authenticate using your secure administrator credentials for jemalfano030@gmail.com.'}
                   </p>
                 </div>
 
@@ -542,6 +554,22 @@ export default function UserManualModal({
                     {language === 'om'
                       ? 'Kutaa "Transactions" seenuun kaffaltii telebirr fi CBE Birr miseensota irraa dhufe mirkaneessaa ("Approve"). Kaffaltiin yeroo mirkanaa\'u tajaajilli saamuufi asset download ta\'a.'
                       : 'Go to the "Transactions" tab. Review reference IDs submitted by customers via telebirr or CBE Birr and click "Approve" to unlock digital assets or finalize service bookings.'}
+                  </p>
+                </div>
+
+                {/* Vercel Cloud Deployment Guide */}
+                <div className="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2 text-sky-950 font-bold text-sm">
+                      <Rocket className="w-4 h-4 text-sky-600" />
+                      <span>{language === 'om' ? 'E. Qajeelfama Vercel Irratti Gadi-Dhiifuu (Vercel Deploy)' : 'E. Vercel Cloud Deployment'}</span>
+                    </div>
+                    <span className="text-[10px] font-mono font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-full">Vercel Ready</span>
+                  </div>
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    {language === 'om'
+                      ? '1) AI Studio irraa "Export to GitHub" cuqqaalaa. 2) Vercel.com seenaati repository keessan "Import" godhaa. 3) Build settings: npm run build, output: dist. 4) Button "Deploy" cuqqaaluun weebsaayitichi daqiiqaa 2 keessatti toora intarneetii addunyaa irratti live ta\'a.'
+                      : '1) Export repository to GitHub from AI Studio. 2) On Vercel.com, click "Add New Project" and import your repository. 3) Confirm build settings (npm run build, dist output). 4) Click "Deploy" to launch your live production applet on Vercel.'}
                   </p>
                 </div>
               </div>

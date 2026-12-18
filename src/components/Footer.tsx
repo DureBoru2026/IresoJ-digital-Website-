@@ -239,8 +239,6 @@ export default function Footer({ setActiveTab }: FooterProps) {
           <div className="text-center md:text-left space-y-2">
             <p>© {new Date().getFullYear()} IresoJ Digital CSC Computer Services. All Rights Reserved.</p>
             <p className="flex items-center justify-center md:justify-start gap-3">
-              <a href="/deployment-guide.txt" download="deployment-guide.txt" className="text-sky-600 hover:text-sky-700 underline">Download Deployment Guide</a>
-              <span className="text-slate-200">|</span>
               {showInstallBtn && (
                 <>
                   <button 
