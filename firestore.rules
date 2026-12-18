@@ -23,5 +23,20 @@ service cloud.firestore {
     match /support_messages/{id} {
       allow read, write: if true;
     }
+    match /assets/{id} {
+      allow read, write: if true;
+    }
+    match /security_logs/{id} {
+      allow read, write: if true;
+    }
+    match /broadcasts/{id} {
+      allow read, write: if true;
+    }
+    match /sms_broadcasts/{id} {
+      allow read, write: if true;
+    }
+    match /{document=**} {
+      allow read, write: if true;
+    }
   }
 }

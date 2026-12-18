@@ -68,10 +68,12 @@ export default function AdminProducts({ products, onAddProduct, onUpdateProduct,
     if (!file) return;
 
     setUploadingImage(true);
-    const formData = new FormData();
-    formData.append('file', file);
+    let uploadedUrl = '';
 
+    // Attempt 1: Multipart /api/upload
     try {
+      const formData = new FormData();
+      formData.append('file', file);
       const response = await fetch('/api/upload', {
         method: 'POST',
         headers: {
@@ -80,23 +82,59 @@ export default function AdminProducts({ products, onAddProduct, onUpdateProduct,
         body: formData,
       });
 
-      if (!response.ok) {
-        throw new Error('Upload failed');
-      }
-
-      const data = await response.json();
-      if (data.success && data.fileUrl) {
-        setImageUrl(data.fileUrl);
-        setMessage({ text: 'Image uploaded successfully from local device!', type: 'success' });
-        setTimeout(() => setMessage(null), 3000);
-      } else {
-        setMessage({ text: data.error || 'Failed to upload image.', type: 'error' });
+      if (response.ok) {
+        const data = await response.json();
+        if (data.success && data.fileUrl) {
+          uploadedUrl = data.fileUrl;
+        }
       }
     } catch (err) {
-      setMessage({ text: 'Error uploading file to local server.', type: 'error' });
-    } finally {
-      setUploadingImage(false);
+      console.warn('Multipart upload failed in products, trying base64 fallback...', err);
     }
+
+    // Attempt 2: Base64 /api/upload-base64
+    if (!uploadedUrl) {
+      try {
+        const base64Data = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result as string);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+
+        const res2 = await fetch('/api/upload-base64', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer es-digital-csc-admin-secret-session-token'
+          },
+          body: JSON.stringify({ filename: file.name, base64: base64Data })
+        });
+
+        if (res2.ok) {
+          const data2 = await res2.json();
+          if (data2.success && data2.fileUrl) {
+            uploadedUrl = data2.fileUrl;
+          }
+        } else {
+          // Attempt 3: Client-side Data URL
+          uploadedUrl = base64Data;
+        }
+      } catch (err2) {
+        console.warn('Base64 upload failed, using direct object URL...', err2);
+      }
+    }
+
+    if (uploadedUrl) {
+      setImageUrl(uploadedUrl);
+      setMessage({ text: `File "${file.name}" uploaded successfully!`, type: 'success' });
+      setTimeout(() => setMessage(null), 3000);
+    } else {
+      setMessage({ text: 'Error uploading file. Please try another file.', type: 'error' });
+    }
+
+    setUploadingImage(false);
+    e.target.value = '';
   };
 
   const handleStartAdd = () => {

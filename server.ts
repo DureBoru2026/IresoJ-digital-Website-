@@ -65,8 +65,21 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT || 3000);
 
-  // JSON Body Parser with ample capacity
-  app.use(express.json());
+  // CORS & Preflight handling
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(200);
+      return;
+    }
+    next();
+  });
+
+  // JSON and URL-encoded Body Parsers with ample capacity (50MB)
+  app.use(express.json({ limit: '50mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
   // Ensure local uploads directory exists
   const uploadsDir = path.join(process.cwd(), 'uploads');
@@ -74,8 +87,12 @@ async function startServer() {
     fs.mkdirSync(uploadsDir, { recursive: true });
   }
 
-  // Serve uploads statically
-  app.use('/uploads', express.static(uploadsDir));
+  // Serve uploads statically with CORS
+  app.use('/uploads', express.static(uploadsDir, {
+    setHeaders: (res) => {
+      res.setHeader('Access-Control-Allow-Origin', '*');
+    }
+  }));
 
   // Configure multer storage
   const storage = multer.diskStorage({
@@ -84,11 +101,16 @@ async function startServer() {
     },
     filename: (req, file, cb) => {
       const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-      const ext = path.extname(file.originalname);
-      cb(null, file.fieldname + '-' + uniqueSuffix + ext);
+      const safeOrigName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const ext = path.extname(safeOrigName) || '';
+      cb(null, 'file-' + uniqueSuffix + ext);
     }
   });
-  const upload = multer({ storage });
+
+  const upload = multer({ 
+    storage,
+    limits: { fileSize: 50 * 1024 * 1024 } // 50MB
+  });
 
   // -------------------------------------------------------------
   // API ENDPOINTS
@@ -99,24 +121,52 @@ async function startServer() {
     res.json({ status: 'healthy', timestamp: new Date().toISOString() });
   });
 
-  // Local File Upload Endpoint
-  app.post('/api/upload', upload.single('file'), async (req: Request, res: Response) => {
-    try {
+  // Local File Upload Endpoint with robust error handling
+  app.post('/api/upload', (req: Request, res: Response) => {
+    upload.single('file')(req, res, (err: any) => {
+      if (err) {
+        console.error('Multer file upload error:', err);
+        return res.status(400).json({ 
+          success: false, 
+          error: err.message || 'File upload parsing failed. File might be larger than 50MB.' 
+        });
+      }
       if (!req.file) {
-        res.status(400).json({ error: 'No file was uploaded.' });
-        return;
+        return res.status(400).json({ success: false, error: 'No file was uploaded in request.' });
       }
       const fileUrl = `/uploads/${req.file.filename}`;
-      res.json({
+      return res.json({
         success: true,
         fileUrl,
         filename: req.file.originalname,
         size: req.file.size,
         mimeType: req.file.mimetype
       });
+    });
+  });
+
+  // Base64 Direct Upload Fallback (for environments where multipart/form-data is hindered)
+  app.post('/api/upload-base64', async (req: Request, res: Response) => {
+    try {
+      const { filename, base64 } = req.body;
+      if (!filename || !base64) {
+        return res.status(400).json({ success: false, error: 'Missing filename or base64 file data.' });
+      }
+      const cleanBase64 = base64.replace(/^data:[^;]+;base64,/, '');
+      const buffer = Buffer.from(cleanBase64, 'base64');
+      const safeExt = path.extname(filename) || '.bin';
+      const safeFilename = 'file-' + Date.now() + '-' + Math.round(Math.random() * 1E9) + safeExt;
+      const targetPath = path.join(uploadsDir, safeFilename);
+      await fs.promises.writeFile(targetPath, buffer);
+      return res.json({
+        success: true,
+        fileUrl: `/uploads/${safeFilename}`,
+        filename,
+        size: buffer.length
+      });
     } catch (err: any) {
-      console.error('File upload error:', err);
-      res.status(500).json({ error: 'Failed to upload file.', details: err.message });
+      console.error('Base64 upload error:', err);
+      return res.status(500).json({ success: false, error: err.message || 'Failed to save uploaded file.' });
     }
   });
 
