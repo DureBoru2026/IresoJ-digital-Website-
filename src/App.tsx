@@ -4,7 +4,7 @@ import {
   MessageSquare, MessageCircle, BookOpen, AlertCircle, Sparkles, CheckCircle2,
   ListFilter, DollarSign, Calendar, Heart, Shield, HelpCircle, Eye, LogIn, LogOut,
   Send, Search, ChevronDown, RotateCcw, X, ZoomIn, Download, Star,
-  Home, ShoppingBag, Users, Coins, User, UserPlus, Bell, BellRing
+  Home, ShoppingBag, Users, Coins, User, UserPlus, Bell, BellRing, Lock
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from './LanguageContext';
