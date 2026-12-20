@@ -174,6 +174,17 @@ const products = [
     specifications: 'Apple A15 Bionic | 128GB NVMe | Super Retina XDR OLED (Ceramic Shield) | Dual 12MP Cameras (Sensor-shift OIS) | 6 Months Store Warranty',
   },
   {
+    id: 'prod_phone_infinix_hot10',
+    title: 'Infinix Hot 10 (Original Certified - 64GB / 4GB RAM)',
+    category: 'sales',
+    type: 'physical',
+    description: 'Original Infinix Hot 10 as advertised by Jemal 9056 (Soof-Umar Media). Features a large 6.78" HD+ display, 5000mAh battery for all-day usage, 13MP+8MP camera setup, Android OS, and reliable performance. Contact: 0903971666 / 0995852194.',
+    price: 6500,
+    imageUrl: '/assets/aistudio/file_0000000005e082088eadb41adfa7fa04_e4154e22.png',
+    stock: 10,
+    specifications: 'Android OS | RAM: 2GB / 4GB | Storage: 32GB / 64GB | Camera: 13MP + 8MP | Battery: 5000mAh | Display: 6.78" HD+ | Telegram: t.me/jemal9056',
+  },
+  {
     id: 'prod_phone_6',
     title: '65W GaN Fast Charger & 100W Type-C Braided Cable Kit',
     category: 'sales',
