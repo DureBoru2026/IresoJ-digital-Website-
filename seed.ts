@@ -119,6 +119,72 @@ const products = [
     stock: null,
   },
   {
+    id: 'prod_phone_1',
+    title: 'Samsung Galaxy A55 5G (Awesome Navy, 256GB / 8GB RAM)',
+    category: 'sales',
+    type: 'physical',
+    description: 'Original brand-new Samsung Galaxy A55 5G. Features a gorgeous 6.6" 120Hz Super AMOLED display, 50MP OIS triple camera system, 5000mAh battery with 25W fast charging, IP67 water/dust resistance, and metal frame. Includes 1-year store warranty.',
+    price: 38500,
+    imageUrl: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=600&q=80',
+    stock: 6,
+    specifications: 'Samsung Exynos 1480 4nm | 8GB RAM + 256GB ROM | 50MP OIS + 12MP Ultra-wide + 5MP Macro | 5000mAh Battery | Gorilla Glass Victus+ | Dual SIM 5G',
+  },
+  {
+    id: 'prod_phone_2',
+    title: 'Tecno Camon 30 Pro 5G (Iceland Silver, 512GB / 12GB RAM)',
+    category: 'sales',
+    type: 'physical',
+    description: 'Flagship mobile photography powerhouse equipped with Sony IMX890 50MP OIS sensor, 144Hz AMOLED screen, 70W Ultra Fast Charger included in box, and Dolby Atmos dual speakers. Ultra-fast performance for telebirr, CBE Birr, and gaming.',
+    price: 32000,
+    imageUrl: 'https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&w=600&q=80',
+    stock: 8,
+    specifications: 'MediaTek Dimensity 8200 Ultimate (4nm) | 12GB LPDDR5X RAM | 512GB UFS 3.1 Storage | 70W Fast Charging | 50MP Eye-AF Front & Back | 1-Year Warranty',
+  },
+  {
+    id: 'prod_phone_3',
+    title: 'Infinix Note 40 Pro+ 5G (Vintage Green Eco-Leather, 256GB)',
+    category: 'sales',
+    type: 'physical',
+    description: 'Premium curved 120Hz AMOLED smartphone with magnetic wireless charging support (MagKit), 108MP OIS Super-Zoom camera, Cheetah X1 power management chip, and sound by JBL. Luxury hand-feel with anti-scratch eco-leather finish.',
+    price: 29800,
+    imageUrl: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=600&q=80',
+    stock: 5,
+    specifications: '100W All-Round FastCharge + 20W Wireless MagCharge | 108MP OIS Camera | 12GB + 12GB Extended RAM | 256GB ROM | 3D Curved 120Hz AMOLED | JBL Audio',
+  },
+  {
+    id: 'prod_phone_4',
+    title: 'Xiaomi Redmi Note 13 Pro (Midnight Black, 256GB / 8GB RAM)',
+    category: 'sales',
+    type: 'physical',
+    description: 'Crisp 200MP ultra-clear camera phone with lossless 4x in-sensor zoom, 67W Turbo Charge (50% in 16 mins), ultra-slim bezel 120Hz AMOLED display, in-display fingerprint scanner, and high-durability Corning Gorilla Glass 5.',
+    price: 26500,
+    imageUrl: 'https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80',
+    stock: 7,
+    specifications: '200MP OIS Camera | 67W Turbo Charge | 8GB RAM + 256GB Storage | 5000mAh Battery | Snapdragon 7s Gen 2 | Dual Speakers with Dolby Atmos',
+  },
+  {
+    id: 'prod_phone_5',
+    title: 'Apple iPhone 13 (Midnight, 128GB - Original Grade A+)',
+    category: 'sales',
+    type: 'physical',
+    description: 'Original Apple iPhone 13 in pristine condition. Super Retina XDR OLED display, A15 Bionic chip with unbelievable speed, Cinematic mode 4K video recording, Face ID, 100% battery health, and factory unlocked for all Ethiopian networks.',
+    price: 58000,
+    imageUrl: 'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&w=600&q=80',
+    stock: 3,
+    specifications: 'Apple A15 Bionic | 128GB NVMe | Super Retina XDR OLED (Ceramic Shield) | Dual 12MP Cameras (Sensor-shift OIS) | 6 Months Store Warranty',
+  },
+  {
+    id: 'prod_phone_6',
+    title: '65W GaN Fast Charger & 100W Type-C Braided Cable Kit',
+    category: 'sales',
+    type: 'physical',
+    description: 'Compact high-efficiency Gallium Nitride (GaN) fast wall charger with dual USB-C + USB-A ports. Capable of charging laptops, MacBooks, Samsung, iPhone, and Tecno devices at maximum full speed safely without overheating.',
+    price: 1450,
+    imageUrl: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80',
+    stock: 25,
+    specifications: '65W GaN III Tech | 2x USB-C + 1x USB-A | PD 3.0 / QC 4.0 Support | Built-in Multi-Protection Chip | 1.5m 100W Nylon Braided Cable Included',
+  },
+  {
     id: 'prod_sales_5',
     title: 'Mobile Air Time Card (Ethio telecom)',
     category: 'sales',
@@ -157,6 +223,118 @@ const announcements = [
   },
 ];
 
+const now = new Date();
+const todayISO = now.toISOString();
+const yesterdayISO = new Date(now.getTime() - 86400000).toISOString();
+const twoDaysAgoISO = new Date(now.getTime() - 2 * 86400000).toISOString();
+const threeDaysAgoISO = new Date(now.getTime() - 3 * 86400000).toISOString();
+
+const transactions = [
+  {
+    id: 'tx_seed_1',
+    referenceNumber: 'TEL-8472910384',
+    paymentGateway: 'telebirr',
+    customerName: 'Abebe Kebede',
+    customerPhone: '+251911223344',
+    amount: 38500,
+    purpose: 'Samsung Galaxy A55 5G Phone Purchase',
+    date: todayISO,
+    status: 'approved',
+    notes: 'Telebirr QR payment confirmed at Kore Town store counter.'
+  },
+  {
+    id: 'tx_seed_2',
+    referenceNumber: 'CBE-9948271049',
+    paymentGateway: 'CBE Birr',
+    customerName: 'Sara Mohammed',
+    customerPhone: '+251922334455',
+    amount: 1250,
+    purpose: 'Handmade Genuine Leather Wallet (Tan Brown)',
+    date: todayISO,
+    status: 'approved',
+    notes: 'CBE Birr mobile transfer verified.'
+  },
+  {
+    id: 'tx_seed_3',
+    referenceNumber: 'TEL-1029384756',
+    paymentGateway: 'telebirr',
+    customerName: 'Dawit Tekle',
+    customerPhone: '+251933445566',
+    amount: 500,
+    purpose: 'Operating System Installation & Driver Setup',
+    date: yesterdayISO,
+    status: 'approved',
+    notes: 'System optimized and Windows activated.'
+  },
+  {
+    id: 'tx_seed_4',
+    referenceNumber: 'CBE-5566778899',
+    paymentGateway: 'CBE Birr',
+    customerName: 'Jamal Fano Haji',
+    customerPhone: '+251903971666',
+    amount: 24500,
+    purpose: 'Refurbished HP EliteBook 840 G5 Laptop',
+    date: twoDaysAgoISO,
+    status: 'approved',
+    notes: 'Full payment received. 3-month warranty card issued.'
+  },
+  {
+    id: 'tx_seed_5',
+    referenceNumber: 'TEL-6677889900',
+    paymentGateway: 'telebirr',
+    customerName: 'Hassen Ahmed',
+    customerPhone: '+251944556677',
+    amount: 800,
+    purpose: 'Laptop Hardware Repair & Dust Cleaning',
+    date: threeDaysAgoISO,
+    status: 'approved',
+    notes: 'Thermal paste renewed.'
+  },
+  {
+    id: 'tx_seed_6',
+    referenceNumber: 'TEL-3344556677',
+    paymentGateway: 'telebirr',
+    customerName: 'Beti Solomon',
+    customerPhone: '+251955667788',
+    amount: 29800,
+    purpose: 'Infinix Note 40 Pro+ 5G (Green)',
+    date: todayISO,
+    status: 'pending',
+    notes: 'Pending cashier verification for telebirr SMS code.'
+  }
+];
+
+const bookings = [
+  {
+    id: 'bk_seed_1',
+    customerName: 'Kiya Abera',
+    customerPhone: '+251911998877',
+    customerEmail: 'kiya.abera@gmail.com',
+    serviceId: 'prod_maint_1',
+    serviceTitle: 'Computer Hardware Diagnostics & Software Troubleshooting',
+    bookingDate: todayISO.split('T')[0],
+    bookingTime: '10:30 AM',
+    notes: 'Laptop turns off intermittently under heavy video rendering.',
+    status: 'confirmed',
+    paymentStatus: 'paid',
+    date: todayISO
+  },
+  {
+    id: 'bk_seed_2',
+    customerName: 'Tolosa Kenesa',
+    customerPhone: '+251922887766',
+    customerEmail: 'tolosa.ken@gmail.com',
+    serviceId: 'prod_print_2',
+    serviceTitle: 'Custom Graphic Design & Corporate Logo Creation',
+    bookingDate: todayISO.split('T')[0],
+    bookingTime: '02:00 PM',
+    notes: 'Needs logo, banners, and brochures for new business in Kore Town.',
+    status: 'pending',
+    paymentStatus: 'unpaid',
+    date: todayISO
+  }
+];
+
 async function seed() {
   for (const p of products) {
     await setDoc(doc(db, 'products', p.id), p);
@@ -164,7 +342,13 @@ async function seed() {
   for (const a of announcements) {
     await setDoc(doc(db, 'announcements', a.id), a);
   }
-  console.log("Seeding complete!");
+  for (const t of transactions) {
+    await setDoc(doc(db, 'transactions', t.id), t);
+  }
+  for (const b of bookings) {
+    await setDoc(doc(db, 'bookings', b.id), b);
+  }
+  console.log("Seeding complete with transactions, bookings, and mobile products!");
 }
 
 seed().catch(console.error);
